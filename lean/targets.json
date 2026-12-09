@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152113-6F7C-amdeberhan-can-moll-2011-problem-3-6",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $t$, define the necklace polynomial by\n\n$$N_t(y)=\\frac12(1+y)^t+\\frac12(1+y^2)^{\\lfloor t/2\\rfloor}(1+y)^{t\\bmod 2}.$$\n\nLet $a_i=[y^i]N_t(y)$ for $0\\le i\\le t$, and set $a_i=0$ at all other integer indices. Define the log-concavity operator by\n\n$$L(a)_i=a_i^2-a_{i-1}a_{i+1}.$$\n\nIs every such coefficient sequence infinitely log-concave, meaning that $(L^j(a))_i\\ge 0$ for every integer $j\\ge 0$ and every $0\\le i\\le t$?",
+          "title": "Amdeberhan–Can–Moll Problem 3.6 on infinite log-concavity of necklace polynomials",
+          "value": "The question tests whether the ordinary log-concavity of the necklace binomial coefficients persists under arbitrarily many applications of the log-concavity operator."
+        },
+        "zh": {
+          "statement": "对任意正整数 $t$，定义项链多项式\n\n$$N_t(y)=\\frac12(1+y)^t+\\frac12(1+y^2)^{\\lfloor t/2\\rfloor}(1+y)^{t\\bmod 2}.$$\n\n对 $0\\le i\\le t$，令 $a_i=[y^i]N_t(y)$，其余整数下标处取 $a_i=0$。定义对数凹算子\n\n$$L(a)_i=a_i^2-a_{i-1}a_{i+1}.$$\n\n每个这样的系数列是否都无限对数凹，即对每个整数 $j\\ge 0$ 及每个 $0\\le i\\le t$，都有 $(L^j(a))_i\\ge 0$？",
+          "title": "Amdeberhan–Can–Moll 关于项链多项式无限对数凹性的问题 3.6",
+          "value": "本题考察项链二项式系数的普通对数凹性能否在任意次应用对数凹算子后仍然保持。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tewodros Amdeberhan",
+          "Mahir Bilen Can",
+          "Victor H. Moll"
+        ],
+        "locator": "§3, Problem 3.6, printed pp. 11–12. The question follows the definition of infinite log-concavity on p. 12.",
+        "path": "README.md",
+        "prior_credit": "Amdeberhan, Can, and Moll proved ordinary log-concavity in Theorem 3.5. TrureTuring contributors refuted the all-row assertion in the cited fixed Lean declaration. For the row with t = 2, the second iterate has a negative entry at i = 1.",
+        "revision": "b47268362eff0dd46fb620b01490dfa5d172e753",
+        "sha256": "349834a874318f698c6514086fff265bcd9a7e67c841a55867f0e2e1976a7c7b"
+      },
+      "state": "preparing",
+      "target_digest": "58ba0bbdad2028a471f112be8f05f95f09f37dd3f174da8cf9df15bb7ef1045e"
+    }
+  }
 }
