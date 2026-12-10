@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $t$, define the necklace polynomial by\n\n$$N_t(y)=\\frac12(1+y)^t+\\frac12(1+y^2)^{\\lfloor t/2\\rfloor}(1+y)^{t\\bmod 2}.$$",
+      "id": "necklace-polynomial",
+      "lean_fragment": "noncomputable def AmdeberhanCanMoll36.necklace (t : ℕ) : ℚ[X] :=\n  C (1 / 2 : ℚ) * (1 + X) ^ t +\n    C (1 / 2 : ℚ) * (1 + X ^ 2) ^ (t / 2) * (1 + X) ^ (t % 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_i=[y^i]N_t(y)$ for $0\\le i\\le t$, and set $a_i=0$ at all other integer indices.",
+      "id": "coefficient-row",
+      "lean_fragment": "noncomputable def AmdeberhanCanMoll36.row (t : ℕ) (i : ℤ) : ℚ :=\n  if 0 ≤ i then (AmdeberhanCanMoll36.necklace t).coeff i.toNat else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the log-concavity operator by\n\n$$L(a)_i=a_i^2-a_{i-1}a_{i+1}.$$",
+      "id": "log-concavity-operator",
+      "lean_fragment": "def AmdeberhanCanMoll36.L (a : ℤ → ℚ) (i : ℤ) : ℚ :=\n  a i ^ 2 - a (i - 1) * a (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every such coefficient sequence infinitely log-concave, meaning that $(L^j(a))_i\\ge 0$ for every integer $j\\ge 0$ and every $0\\le i\\le t$?",
+      "id": "all-iterates-nonnegative",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (t j : ℕ) (i : ℤ), 0 < t → 0 ≤ i → i ≤ (t : ℤ) →\n    0 ≤ (AmdeberhanCanMoll36.L^[j] (AmdeberhanCanMoll36.row t)) i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b47268362eff0dd46fb620b01490dfa5d172e753",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the explicit necklace polynomial, its finite coefficient row, and the universal nonnegativity of every iterate. This fixes the proposition whose negation is established by the pinned TrureTuring result.",
+      "credit": "Tewodros Amdeberhan, Mahir Bilen Can, and Victor H. Moll pose Problem 3.6 in arXiv:1106.4693v1 and prove ordinary log-concavity in Theorem 3.5. The cited TrureTuring declaration supplies the later refutation of infinite log-concavity for the family.",
+      "motivation": "Theorem 3.5 establishes ordinary log-concavity of necklace polynomials. Problem 3.6 asks whether the nonnegative coefficient condition survives every further application of the same operator.",
+      "statement": "For a positive integer $t$, define the necklace polynomial by\n\n$$N_t(y)=\\frac12(1+y)^t+\\frac12(1+y^2)^{\\lfloor t/2\\rfloor}(1+y)^{t\\bmod 2}.$$\n\nLet $a_i=[y^i]N_t(y)$ for $0\\le i\\le t$, and set $a_i=0$ at all other integer indices. Define the log-concavity operator by\n\n$$L(a)_i=a_i^2-a_{i-1}a_{i+1}.$$\n\nIs every such coefficient sequence infinitely log-concave, meaning that $(L^j(a))_i\\ge 0$ for every integer $j\\ge 0$ and every $0\\le i\\le t$?",
+      "title": "Amdeberhan–Can–Moll Problem 3.6 on infinite log-concavity of necklace polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题编码式 (3.2) 的项链多项式、零延拓的系数列，以及每次迭代的逐项非负性。固定的 TrureTuring 声明给出了该命题的否证。",
+      "credit": "Tewodros Amdeberhan、Mahir Bilen Can 和 Victor H. Moll 在 arXiv:1106.4693v1 提出问题 3.6，并在定理 3.5 证明普通对数凹性。所引 TrureTuring 声明否证了整族项链多项式的无限对数凹性。",
+      "motivation": "原文定理 3.5 给出项链多项式的普通对数凹性。问题 3.6 追问同一算子继续作用任意多次后，系数是否始终非负。",
+      "statement": "对任意正整数 $t$，定义项链多项式\n\n$$N_t(y)=\\frac12(1+y)^t+\\frac12(1+y^2)^{\\lfloor t/2\\rfloor}(1+y)^{t\\bmod 2}.$$\n\n对 $0\\le i\\le t$，令 $a_i=[y^i]N_t(y)$，其余整数下标处取 $a_i=0$。定义对数凹算子\n\n$$L(a)_i=a_i^2-a_{i-1}a_{i+1}.$$\n\n每个这样的系数列是否都无限对数凹，即对每个整数 $j\\ge 0$ 及每个 $0\\le i\\le t$，都有 $(L^j(a))_i\\ge 0$？",
+      "title": "Amdeberhan–Can–Moll 关于项链多项式无限对数凹性的问题 3.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152113-6F7C-amdeberhan-can-moll-2011-problem-3-6",
+  "review_scope": {
+    "boundary_cases": "Iteration zero tests the original row. Both endpoints are included with exterior neighbors set to zero, and the exterior stays zero under every iteration.",
+    "correspondence": {
+      "conclusion": "For each positive t and each natural iteration count, every tested coefficient of the resulting row is greater than or equal to zero.",
+      "correspondence": "Quantifying all k and all j between zero and k is equivalent to quantifying every natural j. Zero extension persists under L, so testing the finite interval suffices for the paper’s sequence-wide condition.",
+      "definitions": "The polynomial uses the two half-weighted binomial expressions in equation (3.2). Its coefficients form a zero-extended row, and L applies the local difference of a square and a product.",
+      "hypotheses": "The row index t is positive, j is a nonnegative iteration count, and the tested integer index i ranges from zero through t. The paper starts with the nonnegative polynomial coefficient row.",
+      "reviewer": "site-review-4FmS2lxamhy_r9zPokE7Nljm4L4m8ZGwhatwRhdEycg",
+      "scope": "The target registers the single universal assertion in Problem 3.6. Ordinary log-concavity is the preceding Theorem 3.5, and the fixed upstream theorem establishes the negation of the registered assertion.",
+      "source_statement": "Problem 3.6, section 3, printed pages 11–12 of arXiv:1106.4693v1 asks to prove infinite log-concavity for the necklace polynomials defined by equations (3.1) and (3.2) on page 10."
+    },
+    "dependencies": "The mathematical inputs are equations (3.1)–(3.2), the operator in Problem 3.6, and natural-number iteration. The upstream result is used solely to discharge the negation through Solution.lean.",
+    "domains": "Natural numbers represent t and j, integers represent row indices, and rational coefficients preserve the polynomial formula, the quadratic operation, and the order comparison exactly.",
+    "nonvacuity": "The positive index t = 2 has a row specified in Example 3.1. At iteration two its interior index i = 1 lies within the tested interval and supplies the failure in the pinned refutation.",
+    "preparer": "site-publication-b47268362eff0dd46fb620b01490dfa5d172e753",
+    "reviewer": "site-review-4FmS2lxamhy_r9zPokE7Nljm4L4m8ZGwhatwRhdEycg",
+    "source_sha256": "349834a874318f698c6514086fff265bcd9a7e67c841a55867f0e2e1976a7c7b",
+    "target_digest": "58ba0bbdad2028a471f112be8f05f95f09f37dd3f174da8cf9df15bb7ef1045e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tewodros Amdeberhan",
+      "Mahir Bilen Can",
+      "Victor H. Moll"
+    ],
+    "locator": "§3, Problem 3.6, printed pp. 11–12. The question follows the definition of infinite log-concavity on p. 12.",
+    "path": "README.md",
+    "prior_credit": "Amdeberhan, Can, and Moll proved ordinary log-concavity in Theorem 3.5. TrureTuring contributors refuted the all-row assertion in the cited fixed Lean declaration. For the row with t = 2, the second iterate has a negative entry at i = 1.",
+    "revision": "b47268362eff0dd46fb620b01490dfa5d172e753",
+    "sha256": "349834a874318f698c6514086fff265bcd9a7e67c841a55867f0e2e1976a7c7b"
+  },
+  "source_digest": "349834a874318f698c6514086fff265bcd9a7e67c841a55867f0e2e1976a7c7b",
+  "sources": {
+    "README.md": {
+      "sha256": "349834a874318f698c6514086fff265bcd9a7e67c841a55867f0e2e1976a7c7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Expand\nimport Mathlib.Data.Rat.Cast.Order\n\nopen Polynomial\n\n/-- The necklace polynomial in Equation (3.2). -/\nnoncomputable def AmdeberhanCanMoll36.necklace (t : ℕ) : ℚ[X] :=\n  C (1 / 2 : ℚ) * (1 + X) ^ t +\n    C (1 / 2 : ℚ) * (1 + X ^ 2) ^ (t / 2) * (1 + X) ^ (t % 2)\n\n/-- The coefficient row extended by zero to all integer indices. -/\nnoncomputable def AmdeberhanCanMoll36.row (t : ℕ) (i : ℤ) : ℚ :=\n  if 0 ≤ i then (AmdeberhanCanMoll36.necklace t).coeff i.toNat else 0\n\n/-- The log-concavity operator of Problem 3.6. -/\ndef AmdeberhanCanMoll36.L (a : ℤ → ℚ) (i : ℤ) : ℚ :=\n  a i ^ 2 - a (i - 1) * a (i + 1)\n\n/-- Amdeberhan–Can–Moll, Problem 3.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (t j : ℕ) (i : ℤ), 0 < t → 0 ≤ i → i ≤ (t : ℤ) →\n    0 ≤ (AmdeberhanCanMoll36.L^[j] (AmdeberhanCanMoll36.row t)) i\n",
+    "state": "preparing",
+    "target_digest": "58ba0bbdad2028a471f112be8f05f95f09f37dd3f174da8cf9df15bb7ef1045e"
+  },
+  "target_id": "proposition"
+}

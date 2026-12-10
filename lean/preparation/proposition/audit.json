@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For even t the parity exponent is zero and for odd t it is one. The second summand has degree 2 * (t / 2) + t % 2 = t.",
+      "clause": "necklace-polynomial",
+      "conclusion": "The formula identifies the polynomial whose coefficient row is tested at each t in the universal assertion.",
+      "definitions": "The two half-weighted summands are exactly equation (3.2). Natural quotient t / 2 is the floor of t divided by two and t % 2 is the parity remainder.",
+      "dependencies": "Equations (3.1) and (3.2) on printed page 10 give the finite polynomial and its explicit formula. Both are represented using exact rational polynomial arithmetic.",
+      "hypotheses": "The target restricts t to positive integers. Its polynomial formula treats both parities and requires no hypothesis on the roots.",
+      "nonvacuity": "Every positive t gives a defined row. Both half-weighted terms have constant and leading coefficients one half, so each endpoint coefficient is one.",
+      "quantifiers": "The definition supplies one polynomial for each natural t, and the universal target imposes positivity on that index.",
+      "scope_and_credit": "This family is the necklace polynomial of Amdeberhan, Can, and Moll in section 3. The coefficient question keeps the same polynomial family throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 and i = t the neighboring exterior coefficient is zero. Below zero the explicit branch applies, and above t polynomial coefficients vanish.",
+      "clause": "coefficient-row",
+      "conclusion": "The row agrees with the finite coefficient sequence on its full index interval and vanishes at every other integer index.",
+      "definitions": "For nonnegative i, i.toNat gives the same exponent and coeff takes its polynomial coefficient. The other branch explicitly assigns zero to negative indices.",
+      "dependencies": "The upper support bound follows from the degree bound in the explicit formula. The coefficient operation supplies the zero value above that bound.",
+      "hypotheses": "The row comes from the polynomial of degree t in equations (3.1) and (3.2). Zero extension is the finite coefficient convention used at the endpoints.",
+      "nonvacuity": "Index zero is tested for every positive t, and Example 3.1 supplies the row t = 2 with an interior index i = 1.",
+      "quantifiers": "The row is a function on every integer i. The target tests each index from zero through t inclusive for every eligible polynomial and iterate.",
+      "scope_and_credit": "Equation (3.1) supplies the necklace coefficient row. The frozen manuscript makes the finite row convention explicit when applying the operator from Problem 3.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At every exterior index the center vanishes and at least one neighbor is also exterior. Thus L preserves support in the interval from zero through t.",
+      "clause": "log-concavity-operator",
+      "conclusion": "The operator yields a rational row whose coordinatewise nonnegativity is the test imposed at each iterate of the target.",
+      "definitions": "Lean uses the square of the entry minus the product of the preceding and following entries, in the order stated at the start of Problem 3.6.",
+      "dependencies": "The definition only uses neighboring row entries and rational arithmetic. Support preservation ensures that iteration uses the same interval at every step.",
+      "hypotheses": "The paper begins with nonnegative sequences. Lean uses the same formula for rational sequences, which also defines the output at a first iterate with a negative entry.",
+      "nonvacuity": "For the row of N₂ from Example 3.1, the interior index tests a subtraction involving both adjacent coefficients, so the product term is active.",
+      "quantifiers": "The same local operation acts at every integer index of the row, with the two immediate neighbors taken from that same input sequence.",
+      "scope_and_credit": "Problem 3.6 defines the operator. Theorem 3.5 by the paper authors covers ordinary log-concavity, which corresponds to the first application to a necklace row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Iteration zero and both endpoint indices are included. All exterior entries are zero initially and stay zero, so every exterior index already satisfies the inequality.",
+      "clause": "all-iterates-nonnegative",
+      "conclusion": "The frozen proposition is the affirmative assertion that every eligible entry is nonnegative at every iterate. The upstream result proves its negation.",
+      "definitions": "Function iteration applies L to the same starting row j times, with the original row at j = 0. Each iterated entry is compared to rational zero.",
+      "dependencies": "The target uses the exact polynomial, its zero-extended row, and the stated operator. If an entry first becomes negative, all previous rows agree with the paper’s iteration on nonnegative inputs.",
+      "hypotheses": "The only restrictions are t > 0 and 0 ≤ i ≤ t. There is no restriction on the iteration count beyond its natural number type.",
+      "nonvacuity": "The triple t = 2, j = 2, i = 1 meets every stated hypothesis and is the failure recorded by the fixed TrureTuring refutation.",
+      "quantifiers": "The target universally quantifies t and j over natural numbers and i over integers. Testing all j is equivalent to testing every range 0 ≤ j ≤ k for each k.",
+      "scope_and_credit": "Amdeberhan, Can, and Moll pose the all-row assertion as Problem 3.6. The fixed TrureTuring result refutes that assertion. The upstream classification is additional to the question as posed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f20b88e546ab4e71e3be0fde326bd5611531e67be2882e9d91365b29b27b087",
+  "repository": "lean4human/L4H-20261209-152113-6F7C-amdeberhan-can-moll-2011-problem-3-6",
+  "reviewer_operation": "site-review-4FmS2lxamhy_r9zPokE7Nljm4L4m8ZGwhatwRhdEycg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the full question at the end of Problem 3.6. Equations (3.1) and (3.2) give the same coefficient row, and the first paragraph of Problem 3.6 defines the same quadratic operator and includes iteration zero. Every finite bound k covers all j between zero and k, which together cover every natural j. Polynomial support lies in the interval from zero through t and the operator preserves that support, so exterior indices already satisfy the inequality. Theorem 3.5 addresses the first iterate and provides the paper’s context for asking about all iterates.",
+  "source_digest": "349834a874318f698c6514086fff265bcd9a7e67c841a55867f0e2e1976a7c7b",
+  "target_id": "proposition"
+}
